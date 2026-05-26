@@ -17,7 +17,7 @@ function StatWidget({ label, value, icon, color, trend }) {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm hover:shadow-md transition-shadow">
+    <div className="rounded-2xl border border-transparent p-4 shadow-sm hover:shadow-md transition-shadow theme-purple">
       <div className="flex justify-between items-start mb-3">
         <div className={`w-9 h-9 rounded-xl flex items-center justify-center border ${colors[color]}`}>
           <span className="material-symbols-outlined text-[20px]">{icon}</span>
@@ -127,7 +127,7 @@ export default function HRDashboard() {
             {/* Main Content Split */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-0 shrink-0">
                 {/* Recent Interns Section */}
-                <div className="bg-white rounded-3xl border border-slate-100 shadow-sm flex flex-col min-h-0">
+                <div className="rounded-3xl border border-transparent shadow-sm flex flex-col min-h-0 theme-mint">
                 <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
                     <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-indigo-500 text-[16px]">recent_actors</span> Recent Interns
@@ -139,7 +139,7 @@ export default function HRDashboard() {
                         <div key={u._id} onClick={() => openInternDetails(u._id)} className="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-primary/30 hover:bg-slate-50 cursor-pointer transition-all">
                             <div className="flex items-center gap-3">
                                 <div className="w-8 h-8 rounded-full bg-primary/5 text-primary flex items-center justify-center font-black text-xs border border-primary/10">
-                                {u.name.split(' ').map(n => n[0]).join('')}
+                                {u?.name?.split(' ').map(n => n[0]).join('') ?? '?'}
                                 </div>
                                 <div>
                                     <p className="text-xs font-bold text-slate-800">{u.name}</p>
@@ -155,7 +155,7 @@ export default function HRDashboard() {
                 </div>
 
                 {/* Recent Activity / Evaluations Section */}
-                <div className="bg-white rounded-3xl border border-slate-100 shadow-sm flex flex-col min-h-0">
+                <div className="rounded-3xl border border-transparent shadow-sm flex flex-col min-h-0 theme-blue">
                 <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
                     <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-amber-500 text-[16px]">dynamic_feed</span> Recent Evaluations
@@ -166,13 +166,13 @@ export default function HRDashboard() {
                     {evaluations.slice(0,4).map(e => (
                         <div key={e._id} className="p-3 rounded-xl border border-slate-100 bg-slate-50">
                             <div className="flex justify-between items-center mb-2">
-                                <p className="text-xs font-bold text-slate-800">{e.user.name}</p>
+                                <p className="text-xs font-bold text-slate-800">{e.user?.name ?? 'Unknown'}</p>
                                 <span className="text-xs font-black text-primary">{e.overallScore}/10</span>
                             </div>
                             <p className="text-[10px] text-slate-500 line-clamp-2">"{e.feedback}"</p>
                             <div className="flex items-center gap-2 mt-2">
                                 <span className="material-symbols-outlined text-[12px] text-slate-400">person</span>
-                                <span className="text-[9px] text-slate-400 font-medium">By {e.evaluator.name}</span>
+                                <span className="text-[9px] text-slate-400 font-medium">By {e.evaluator?.name ?? 'Unknown'}</span>
                             </div>
                         </div>
                     ))}
@@ -182,7 +182,7 @@ export default function HRDashboard() {
 
             {/* Operational Metrics */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 shrink-0">
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5">
+              <div className="rounded-3xl border border-transparent shadow-sm p-5 theme-orange">
                 <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-rose-500 text-[16px]">rocket_launch</span> Recruitment Pipeline
                 </h3>
@@ -205,7 +205,7 @@ export default function HRDashboard() {
                   ))}
                 </div>
               </div>
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5">
+              <div className="rounded-3xl border border-transparent shadow-sm p-5 theme-purple">
                 <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-primary text-[16px]">verified</span> Compliance Check
                 </h3>
@@ -239,14 +239,14 @@ export default function HRDashboard() {
                     <span className="material-symbols-outlined mb-1">person_add</span>
                     <span className="text-[10px] font-bold uppercase tracking-wider">Add Intern</span>
                 </button>
-                <button onClick={() => navigate('/hr/documents')} className="flex flex-col items-center justify-center p-4 bg-white border border-slate-200 text-slate-700 rounded-2xl hover:bg-slate-50 transition-all shadow-sm">
+                <button onClick={() => navigate('/hr/documents')} className="flex flex-col items-center justify-center p-4  border border-slate-200 text-slate-700 rounded-2xl hover:bg-slate-50 transition-all shadow-sm theme-mint">
                     <span className="material-symbols-outlined mb-1">upload_file</span>
                     <span className="text-[10px] font-bold uppercase tracking-wider">Upload Doc</span>
                 </button>
             </div>
 
             {/* Today's Summary */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5">
+            <div className="rounded-3xl border border-transparent shadow-sm p-5 theme-blue">
               <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-teal-500 text-[16px]">today</span> Today's Summary
               </h3>
@@ -267,7 +267,7 @@ export default function HRDashboard() {
             </div>
 
             {/* Recent Documents */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 flex-1 min-h-0">
+            <div className="rounded-3xl border border-transparent shadow-sm p-5 flex-1 min-h-0 theme-orange">
               <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-primary text-[16px]">folder_open</span> Recent Assets
               </h3>
